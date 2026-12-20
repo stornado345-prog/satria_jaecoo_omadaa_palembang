@@ -1,0 +1,465 @@
+{
+  "entities": {
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized administrator account mapped by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Structured automotive product and variant entry for the digital showroom catalog.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "brand": {
+          "type": "string",
+          "enum": ["OMODA", "JAECOO"]
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "variant": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "powertrain": {
+          "type": "string",
+          "enum": ["EV", "PHEV", "ICE"]
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "priceOtr": {
+          "type": "number"
+        },
+        "priceDisplayNote": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Available", "Coming Soon", "Pre-Order", "Contact for Price"]
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "isFeatured": {
+          "type": "boolean"
+        },
+        "heroImage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "galleryImages": {
+          "type": "array"
+        },
+        "interiorImages": {
+          "type": "array"
+        },
+        "colors": {
+          "type": "array"
+        },
+        "highlights": {
+          "type": "array"
+        },
+        "specsBattery": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "specsPower": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "specsCharging": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "specsAdas": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "specsChassis": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "specsSafety": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "specsEngine": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "idealFor": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "brand",
+        "model",
+        "variant",
+        "powertrain",
+        "tagline",
+        "description",
+        "priceOtr",
+        "priceDisplayNote",
+        "status",
+        "isActive",
+        "isFeatured",
+        "heroImage",
+        "galleryImages",
+        "interiorImages",
+        "colors",
+        "highlights",
+        "specsBattery",
+        "specsPower",
+        "specsCharging",
+        "specsAdas",
+        "specsChassis",
+        "specsSafety",
+        "specsEngine",
+        "idealFor",
+        "sortOrder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Promo": {
+      "title": "Promo",
+      "description": "Promotional campaign or financing offer managed from the admin dashboard.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "subtitle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "benefitTag": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "modelRef": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "dpInfo": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "installmentInfo": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "validUntil": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "isExpired": {
+          "type": "boolean"
+        },
+        "bannerImage": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "ctaLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "whatsappTemplate": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "subtitle",
+        "description",
+        "benefitTag",
+        "modelRef",
+        "dpInfo",
+        "installmentInfo",
+        "validUntil",
+        "isActive",
+        "isExpired",
+        "bannerImage",
+        "ctaLabel",
+        "whatsappTemplate",
+        "sortOrder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Showroom photography, unit photos, handovers, test drives, and video links.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Unit Kendaraan",
+            "Showroom",
+            "Penyerahan Unit",
+            "Test Drive",
+            "Edukasi & Video"
+          ]
+        },
+        "caption": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "imageUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "externalUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "category",
+        "caption",
+        "imageUrl",
+        "externalUrl",
+        "isActive",
+        "sortOrder",
+        "updatedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Consultant profile, dealer contact information, hero copy, and social links.",
+      "type": "object",
+      "properties": {
+        "consultantName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "consultantTitle": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "dealerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "dealerGroup": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "whatsappDisplay": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "maxLength": 30,
+          "pattern": "^[0-9]+$"
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "mapsUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "instagramUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "instagramHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "tiktokUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "tiktokHandle": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "heroHeadline": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "heroSubheadline": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "aboutBio": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "portraitUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "heroBackdropUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "consultantName",
+        "consultantTitle",
+        "dealerName",
+        "dealerGroup",
+        "whatsappDisplay",
+        "whatsappNumber",
+        "address",
+        "mapsUrl",
+        "instagramUrl",
+        "instagramHandle",
+        "tiktokUrl",
+        "tiktokHandle",
+        "heroHeadline",
+        "heroSubheadline",
+        "aboutBio",
+        "portraitUrl",
+        "heroBackdropUrl",
+        "updatedBy",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Whitelist of authenticated admin users allowed to mutate showroom data."
+    },
+    "/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Public digital showroom catalog of OMODA and JAECOO vehicle variants."
+    },
+    "/promos/{promoId}": {
+      "schema": { "$ref": "#/entities/Promo" },
+      "description": "Promotional banners and financing campaigns."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Showroom gallery items including units, deliveries, test drives, and videos."
+    },
+    "/siteSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Singleton showroom profile, contact information, and social media URLs."
+    }
+  }
+}

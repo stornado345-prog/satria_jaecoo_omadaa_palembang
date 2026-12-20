@@ -1,0 +1,309 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: default deny everything
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'stornado345@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)));
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidStringList(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || arr[0] is string);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidAdminUser(data) {
+      return data.keys().hasAll(['email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'role', 'createdAt'])
+        && isValidString(data.email, 3, 160)
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    function isValidVehicle(data) {
+      return data.keys().hasAll([
+          'id', 'brand', 'model', 'variant', 'powertrain', 'tagline', 'description',
+          'priceOtr', 'priceDisplayNote', 'status', 'isActive', 'isFeatured',
+          'heroImage', 'galleryImages', 'interiorImages', 'colors', 'highlights',
+          'specsBattery', 'specsPower', 'specsCharging', 'specsAdas', 'specsChassis',
+          'specsSafety', 'specsEngine', 'idealFor', 'sortOrder', 'updatedBy',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'brand', 'model', 'variant', 'powertrain', 'tagline', 'description',
+          'priceOtr', 'priceDisplayNote', 'status', 'isActive', 'isFeatured',
+          'heroImage', 'galleryImages', 'interiorImages', 'colors', 'highlights',
+          'specsBattery', 'specsPower', 'specsCharging', 'specsAdas', 'specsChassis',
+          'specsSafety', 'specsEngine', 'idealFor', 'sortOrder', 'updatedBy',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && data.brand in ['OMODA', 'JAECOO']
+        && isValidString(data.model, 1, 80)
+        && isValidString(data.variant, 1, 80)
+        && data.powertrain in ['EV', 'PHEV', 'ICE']
+        && isValidString(data.tagline, 0, 160)
+        && isValidString(data.description, 0, 1200)
+        && data.priceOtr is number && data.priceOtr >= 0 && data.priceOtr <= 10000000000
+        && isValidString(data.priceDisplayNote, 0, 120)
+        && data.status in ['Available', 'Coming Soon', 'Pre-Order', 'Contact for Price']
+        && data.isActive is bool
+        && data.isFeatured is bool
+        && isValidString(data.heroImage, 0, 500)
+        && isValidStringList(data.galleryImages, 10)
+        && isValidStringList(data.interiorImages, 10)
+        && isValidStringList(data.colors, 10)
+        && isValidStringList(data.highlights, 12)
+        && isValidString(data.specsBattery, 0, 300)
+        && isValidString(data.specsPower, 0, 300)
+        && isValidString(data.specsCharging, 0, 300)
+        && isValidString(data.specsAdas, 0, 300)
+        && isValidString(data.specsChassis, 0, 300)
+        && isValidString(data.specsSafety, 0, 300)
+        && isValidString(data.specsEngine, 0, 300)
+        && isValidString(data.idealFor, 0, 300)
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 10000
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPromo(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'subtitle', 'description', 'benefitTag', 'modelRef',
+          'dpInfo', 'installmentInfo', 'validUntil', 'isActive', 'isExpired',
+          'bannerImage', 'ctaLabel', 'whatsappTemplate', 'sortOrder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'subtitle', 'description', 'benefitTag', 'modelRef',
+          'dpInfo', 'installmentInfo', 'validUntil', 'isActive', 'isExpired',
+          'bannerImage', 'ctaLabel', 'whatsappTemplate', 'sortOrder',
+          'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidString(data.title, 1, 140)
+        && isValidString(data.subtitle, 0, 200)
+        && isValidString(data.description, 0, 800)
+        && isValidString(data.benefitTag, 0, 100)
+        && isValidString(data.modelRef, 0, 100)
+        && isValidString(data.dpInfo, 0, 120)
+        && isValidString(data.installmentInfo, 0, 120)
+        && isValidString(data.validUntil, 0, 60)
+        && data.isActive is bool
+        && data.isExpired is bool
+        && isValidString(data.bannerImage, 0, 500)
+        && isValidString(data.ctaLabel, 1, 60)
+        && isValidString(data.whatsappTemplate, 0, 400)
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 10000
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGalleryItem(data) {
+      return data.keys().hasAll([
+          'id', 'title', 'category', 'caption', 'imageUrl', 'externalUrl',
+          'isActive', 'sortOrder', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'title', 'category', 'caption', 'imageUrl', 'externalUrl',
+          'isActive', 'sortOrder', 'updatedBy', 'createdAt', 'updatedAt'
+        ])
+        && isValidId(data.id)
+        && isValidString(data.title, 1, 140)
+        && data.category in [
+          'Unit Kendaraan', 'Showroom', 'Penyerahan Unit', 'Test Drive', 'Edukasi & Video'
+        ]
+        && isValidString(data.caption, 0, 400)
+        && isValidString(data.imageUrl, 0, 500)
+        && isValidString(data.externalUrl, 0, 500)
+        && data.isActive is bool
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 10000
+        && data.updatedBy == request.auth.uid
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'consultantName', 'consultantTitle', 'dealerName', 'dealerGroup',
+          'whatsappDisplay', 'whatsappNumber', 'address', 'mapsUrl',
+          'instagramUrl', 'instagramHandle', 'tiktokUrl', 'tiktokHandle',
+          'heroHeadline', 'heroSubheadline', 'aboutBio', 'portraitUrl',
+          'heroBackdropUrl', 'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'consultantName', 'consultantTitle', 'dealerName', 'dealerGroup',
+          'whatsappDisplay', 'whatsappNumber', 'address', 'mapsUrl',
+          'instagramUrl', 'instagramHandle', 'tiktokUrl', 'tiktokHandle',
+          'heroHeadline', 'heroSubheadline', 'aboutBio', 'portraitUrl',
+          'heroBackdropUrl', 'updatedBy', 'updatedAt'
+        ])
+        && isValidString(data.consultantName, 1, 100)
+        && isValidString(data.consultantTitle, 1, 100)
+        && isValidString(data.dealerName, 1, 120)
+        && isValidString(data.dealerGroup, 0, 120)
+        && isValidString(data.whatsappDisplay, 5, 40)
+        && data.whatsappNumber is string && data.whatsappNumber.size() >= 8 && data.whatsappNumber.size() <= 30 && data.whatsappNumber.matches('^[0-9]+$')
+        && isValidString(data.address, 5, 300)
+        && isValidString(data.mapsUrl, 0, 500)
+        && isValidString(data.instagramUrl, 0, 500)
+        && isValidString(data.instagramHandle, 0, 80)
+        && isValidString(data.tiktokUrl, 0, 500)
+        && isValidString(data.tiktokHandle, 0, 80)
+        && isValidString(data.heroHeadline, 1, 140)
+        && isValidString(data.heroSubheadline, 0, 400)
+        && isValidString(data.aboutBio, 0, 1200)
+        && isValidString(data.portraitUrl, 0, 500)
+        && isValidString(data.heroBackdropUrl, 0, 500)
+        && data.updatedBy == request.auth.uid
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (request.auth.uid == uid || isBootstrappedAdmin());
+      allow list: if isBootstrappedAdmin();
+      allow create: if isBootstrappedAdmin()
+        && isValidId(uid)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == request.time;
+      allow update: if isBootstrappedAdmin()
+        && isValidId(uid)
+        && isValidAdminUser(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['email', 'role']);
+      allow delete: if isBootstrappedAdmin() && isValidId(uid);
+    }
+
+    match /vehicles/{vehicleId} {
+      allow get: if isValidId(vehicleId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(vehicleId)
+        && isValidVehicle(incoming())
+        && incoming().id == vehicleId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(vehicleId)
+        && isValidVehicle(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'brand', 'model', 'variant', 'powertrain', 'tagline', 'description',
+          'priceOtr', 'priceDisplayNote', 'status', 'isActive', 'isFeatured',
+          'heroImage', 'galleryImages', 'interiorImages', 'colors', 'highlights',
+          'specsBattery', 'specsPower', 'specsCharging', 'specsAdas', 'specsChassis',
+          'specsSafety', 'specsEngine', 'idealFor', 'sortOrder', 'updatedBy',
+          'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(vehicleId);
+    }
+
+    match /promos/{promoId} {
+      allow get: if isValidId(promoId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(promoId)
+        && isValidPromo(incoming())
+        && incoming().id == promoId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(promoId)
+        && isValidPromo(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'subtitle', 'description', 'benefitTag', 'modelRef',
+          'dpInfo', 'installmentInfo', 'validUntil', 'isActive', 'isExpired',
+          'bannerImage', 'ctaLabel', 'whatsappTemplate', 'sortOrder',
+          'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(promoId);
+    }
+
+    match /gallery/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isAdmin()
+        && isValidId(itemId)
+        && isValidGalleryItem(incoming())
+        && incoming().id == itemId
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(itemId)
+        && isValidGalleryItem(incoming())
+        && incoming().id == existing().id
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'category', 'caption', 'imageUrl', 'externalUrl',
+          'isActive', 'sortOrder', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(itemId);
+    }
+
+    match /siteSettings/{settingId} {
+      allow get: if settingId == 'main';
+      allow create: if isAdmin()
+        && settingId == 'main'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && settingId == 'main'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'consultantName', 'consultantTitle', 'dealerName', 'dealerGroup',
+          'whatsappDisplay', 'whatsappNumber', 'address', 'mapsUrl',
+          'instagramUrl', 'instagramHandle', 'tiktokUrl', 'tiktokHandle',
+          'heroHeadline', 'heroSubheadline', 'aboutBio', 'portraitUrl',
+          'heroBackdropUrl', 'updatedBy', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "Satria Tornado — OMODA | JAECOO Veteran Palembang",
+  "description": "Digital showroom resmi dan layanan konsultasi otomotif Satria Tornado, Sales Consultant OMODA & JAECOO Veteran Palembang. Lihat katalog OMODA O4 EV, JAECOO J5 EV, J7, dan J8, promo terbaru, simulasi kredit, serta hubungi via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
