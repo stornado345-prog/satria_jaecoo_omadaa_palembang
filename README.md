@@ -23,3 +23,5 @@ View your app in AI Studio: https://ai.studio/apps/33cd4894-34cc-4175-8dce-a1b6b
 
 The site is published at https://stornado345-prog.github.io/satria_jaecoo_omadaa_palembang/.
 Pushes to `main` build and deploy the site using the GitHub Actions workflow.
+
+Set **Settings ? Pages ? Build and deployment ? Source** to **GitHub Actions** to enable Pages for the first time.
