@@ -18,3 +18,8 @@ View your app in AI Studio: https://ai.studio/apps/33cd4894-34cc-4175-8dce-a1b6b
 2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
 3. Run the app:
    `npm run dev`
+
+## Publish with GitHub Pages
+
+The site is published at https://stornado345-prog.github.io/satria_jaecoo_omadaa_palembang/.
+Pushes to `main` build and deploy the site using the GitHub Actions workflow.
