@@ -6,6 +6,10 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    base:
+      process.env.GITHUB_ACTIONS === 'true'
+        ? '/satria_jaecoo_omadaa_palembang/'
+        : '/',
     plugins: [
       react(),
       tailwindcss(),

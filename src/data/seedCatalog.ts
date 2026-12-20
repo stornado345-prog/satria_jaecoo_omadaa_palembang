@@ -2,22 +2,24 @@ import type { GalleryItem, Promo, SiteSettings, Vehicle } from '../types/showroo
 
 export const HUBUNGI_SALES_TEXT = 'Hubungi Sales untuk Informasi Terbaru';
 
+const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+
 export const ASSETS = {
-  heroBannerPrimary: '/assets/aistudio/Gemini_Generated_Image_e2828658a9174e7f_a527b255.jpeg',
-  portrait: '/src/assets/images/satria_blue_suit_cutout.png',
-  posterEv: '/assets/aistudio/WhatsApp_Image_2026-12-20_at_15.08.28_52068cc6.jpeg',
-  posterLineup: '/assets/aistudio/WhatsApp_Image_2026-12-20_at_16.38.56_b77f4f27.jpeg',
-  heroShowroom: '/src/assets/images/hero_showroom_backdrop_1797760663460.jpg',
-  omodaO4Ev: '/assets/aistudio/Gemini_Generated_Image_2a440f401fcd7350_d0b37819.jpeg',
-  jaecooJ5Ev: '/assets/aistudio/Gemini_Generated_Image_6e2f184cc6102c6b_b41e26bf.jpeg',
-  jaecooJ7Shs: '/src/assets/images/jaecoo_j7_shs_1797760663965.jpg',
-  jaecooJ7ShsPhev: '/assets/aistudio/Gemini_Generated_Image_28b7f5b4798531ba_3241e831.jpeg',
-  jaecooJ7ShsSivp: '/assets/aistudio/Gemini_Generated_Image_0edef2ab04e8ec63_73879878.jpeg',
-  jaecooJ7ShsArdis: '/assets/aistudio/Gemini_Generated_Image_00d049ed60750baf_09ccf8d7.jpeg',
-  jaecooJ8IceArdis: '/assets/aistudio/Gemini_Generated_Image_871096fdd2b38400_cb620280.jpeg',
-  jaecooJ8ShsArdis: '/assets/aistudio/Gemini_Generated_Image_1a01cbf656dad446_6e8784d0.jpeg',
-  jaecooJ8Flagship: '/src/assets/images/jaecoo_j8_flagship_1797760663866.jpg',
-  suvInterior: '/src/assets/images/suv_luxury_interior_1797760664311.jpg',
+  heroBannerPrimary: asset('/assets/aistudio/Gemini_Generated_Image_e2828658a9174e7f_a527b255.jpeg'),
+  portrait: asset('/src/assets/images/satria_blue_suit_cutout.png'),
+  posterEv: asset('/assets/aistudio/WhatsApp_Image_2026-12-20_at_15.08.28_52068cc6.jpeg'),
+  posterLineup: asset('/assets/aistudio/WhatsApp_Image_2026-12-20_at_16.38.56_b77f4f27.jpeg'),
+  heroShowroom: asset('/src/assets/images/hero_showroom_backdrop_1797760663460.jpg'),
+  omodaO4Ev: asset('/assets/aistudio/Gemini_Generated_Image_2a440f401fcd7350_d0b37819.jpeg'),
+  jaecooJ5Ev: asset('/assets/aistudio/Gemini_Generated_Image_6e2f184cc6102c6b_b41e26bf.jpeg'),
+  jaecooJ7Shs: asset('/src/assets/images/jaecoo_j7_shs_1797760663965.jpg'),
+  jaecooJ7ShsPhev: asset('/assets/aistudio/Gemini_Generated_Image_28b7f5b4798531ba_3241e831.jpeg'),
+  jaecooJ7ShsSivp: asset('/assets/aistudio/Gemini_Generated_Image_0edef2ab04e8ec63_73879878.jpeg'),
+  jaecooJ7ShsArdis: asset('/assets/aistudio/Gemini_Generated_Image_00d049ed60750baf_09ccf8d7.jpeg'),
+  jaecooJ8IceArdis: asset('/assets/aistudio/Gemini_Generated_Image_871096fdd2b38400_cb620280.jpeg'),
+  jaecooJ8ShsArdis: asset('/assets/aistudio/Gemini_Generated_Image_1a01cbf656dad446_6e8784d0.jpeg'),
+  jaecooJ8Flagship: asset('/src/assets/images/jaecoo_j8_flagship_1797760663866.jpg'),
+  suvInterior: asset('/src/assets/images/suv_luxury_interior_1797760664311.jpg'),
 } as const;
 
 export interface HeroBannerItem {
@@ -29,17 +31,17 @@ export interface HeroBannerItem {
 export const HERO_BANNERS: HeroBannerItem[] = [
   {
     id: 'banner-ev-lineup',
-    src: '/assets/aistudio/Gemini_Generated_Image_e2828658a9174e7f_a527b255.jpeg',
+    src: asset('/assets/aistudio/Gemini_Generated_Image_e2828658a9174e7f_a527b255.jpeg'),
     alt: 'OMODA | JAECOO Veteran Palembang — Lini Mobil Listrik OMODA O4 & JAECOO J5 EV',
   },
   {
     id: 'banner-jaecoo-j7',
-    src: '/assets/aistudio/Gemini_Generated_Image_3ea4d8d64b9c23b9_eca030fe.jpeg',
+    src: asset('/assets/aistudio/Gemini_Generated_Image_3ea4d8d64b9c23b9_eca030fe.jpeg'),
     alt: 'JAECOO J7 Super Hybrid System PHEV — Varian SIVP & ARDIS AWD Veteran Palembang',
   },
   {
     id: 'banner-jaecoo-j8',
-    src: '/assets/aistudio/Gemini_Generated_Image_156397708ace0850_f3bf96c1.jpeg',
+    src: asset('/assets/aistudio/Gemini_Generated_Image_156397708ace0850_f3bf96c1.jpeg'),
     alt: 'JAECOO J8 Flagship SUV — ICE ARDIS & Super Hybrid ARDIS Veteran Palembang',
   },
 ];
